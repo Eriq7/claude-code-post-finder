@@ -34,7 +34,7 @@ cp -R claude-code-post-finder/post-finder ~/.claude/skills/
 
 ## Use
 
-Type `/post-finder`. The first time, it asks which folders to search, what you post about, and what it must never touch. It keeps all of that in one file, `post-queue.md`.
+Type `/post-finder`. The first time, it asks which folders to search, what you post about, and what it must never touch. It keeps all of that in one file, `post-queue.md`. Run it from the folder that file is in.
 
 It only runs when you type it (it's set with `disable-model-invocation: true`).
 

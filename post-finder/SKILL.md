@@ -15,7 +15,7 @@ Two things matter more than anything else here:
 
 ## The queue file
 
-Everything this skill needs to remember is in one file, `post-queue.md`. If it doesn't exist, this is the first run: ask the user the questions below in one message, then create it in the folder they choose.
+Everything this skill needs to remember is in one file, `post-queue.md`. Look for it in the current folder only. If it isn't there, don't search the rest of the computer. Ask the user in one message: where it is if they already have one, or else the settings below and which folder to create it in.
 
 ```markdown
 # Post queue
