@@ -94,7 +94,7 @@ How to write it:
 - **End**: one question people will want to answer.
 - Keep it short. Use words the user uses. Spoken language, short sentences, no buzzwords, no em dashes.
 - If a platform has a length limit, count with a script. On X, a free account gets 280 per post, a Chinese character counts as 2, and any link counts as 23. Too long means a thread where every post makes sense alone.
-- **Picture**: one per post, and it has to make the point at a glance. A real screenshot beats a drawing: dark background, cropped to the few lines that matter, one red box around the key part. A classic painting or a real photo also works. No cartoons or clip art.
+- **Picture**: one per post, and it has to make the point at a glance. A real screenshot beats a drawing: dark background, cropped to one or two short lines, one red box around the key part. Fewer words is better. A classic painting or a real photo also works. No cartoons or clip art.
 - If there's a link, put it in the last post of the thread or in the first comment.
 
 Save the full drafts in the queue file. In the chat, show the full text in one language and for one platform only. The other versions say the same thing, so don't make the user read it all twice. Mark every sentence you added yourself, so they can check it's true.

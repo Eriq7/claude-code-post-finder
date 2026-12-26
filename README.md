@@ -2,7 +2,7 @@
 
 A Claude Code skill for people who want to post more but don't want to spend much time on it. AI goes through what you made since last time, finds what's worth posting, and writes only the ones you pick.
 
-![Pick first, then it writes](images/pick.png)
+![What do I post today? All set.](images/ready.png)
 
 ## Why I made it
 
