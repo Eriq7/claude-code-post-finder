@@ -1,7 +1,7 @@
 ---
 name: post-finder
 description: Finds what's worth posting from the user's own work (notes, skills, projects) since the last run, shows each topic in two lines, writes only the ones the user says yes to, and lines them up for each platform's built-in scheduler. Only use when the user types /post-finder.
-argument-hint: "[optional: a folder or topic to look at]"
+argument-hint: "[optional: a folder or topic to look at, or todo <what to post>, <where>]"
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,8 @@ The user makes and learns a lot, but doesn't want to spend hours working out wha
 Two things matter more than anything else here:
 - **They pick before you write.** Never write drafts for topics they haven't said yes to. When this skill wrote first and asked later, 12 out of 14 drafts were thrown away.
 - **Everything comes from things they really did.** Opinions, reasons and experiences can only be theirs. Don't make any up.
+
+If the user typed `/post-finder todo ...`, they only want to save something for later. Do "Must-post list" below and stop there.
 
 ## The queue file
 
@@ -29,6 +31,8 @@ Last searched: never
 - Never touch: <for example: my job, family, health, money, addresses>
 - Posting time and gap: <for example: 9 pm, one every 2 days>
 
+## Must post
+
 ## Topics I said no to
 
 ## Drafts not scheduled yet
@@ -36,9 +40,27 @@ Last searched: never
 
 "Never touch" is a hard line. If you aren't sure whether something can be public, don't write it. Ask in one line.
 
+## Must-post list
+
+Searching can miss things. So the user can say in one line what has to go out, and it will be in the next run.
+
+When they add one:
+- Add it under "Must post" in the queue file: what to post, and where. If the file is older and has no such section, add the section.
+- If they didn't say where, use the platforms in Settings.
+- Keep anything else they asked for (which picture, what to stress) in their own words under that line. Mark what you add yourself.
+- Don't search, write, make pictures or pick dates now. Ask only if you can't tell what they want to post.
+
+On the next full run:
+- Being on the list counts as their yes. Skip the checks in step 2 and the picking in step 3, and go straight to writing.
+- These get the first dates, before anything found in this run.
+- "Never touch" still applies. Leave those parts out. If nothing is left, ask.
+- Remove an item only when it's scheduled on every platform it was meant for. Otherwise it stays for next time.
+
 ## 1. Check the last batch
 
 If earlier posts were scheduled and the date has passed, ask the user whether they went out. If the platform didn't allow a link when scheduling, remind them to add it now.
+
+Then list what's under "Must post", one line each. All of it gets written this time.
 
 ## 2. Search
 
@@ -69,7 +91,7 @@ A topic has to pass all of these:
 - Someone else can use it, or will understand something new.
 - It hasn't been posted, and it isn't under "Topics I said no to".
 
-Not sure if it passes? Leave it out. One or two good topics beat ten weak ones. If nothing passes, say so and stop. Don't fill the gap.
+Not sure if it passes? Leave it out. One or two good topics beat ten weak ones. If nothing passes, say so, don't fill the gap, and go on with "Must post" only. If that's empty too, stop.
 
 ## 3. Let the user pick
 
@@ -78,13 +100,15 @@ Show each topic like this, and nothing more:
 - One line: number and title.
 - Exactly two bullets on what the post is about. Someone who knows nothing about it should get it. Explain any term in a few plain words.
 
-No drafts, no pictures, no dates yet. Wait for the user.
+No drafts, no pictures, no dates yet. Wait for the user. Don't ask about "Must post" items here, they're already a yes.
 
 Once they've picked, write it down right away:
 - Topics they didn't want go under "Topics I said no to", so they never see them again.
 - "Last searched" becomes the day you searched.
 
 ## 4. Write the ones they picked
+
+Start with "Must post", then the ones they just picked.
 
 Before writing, look for the user's own words on why they made it: in the files, commit messages and notes. If you can't find any, ask. One question per post at most.
 
@@ -107,4 +131,4 @@ Use each platform's own scheduler. Give the user the final text, the picture and
 
 ## 6. Clean up
 
-When a post is scheduled, delete its draft from the queue file. The platform is holding it now.
+When a post is scheduled, delete its draft from the queue file. The platform is holding it now. If it came from "Must post", remove it there too.
