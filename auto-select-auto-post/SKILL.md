@@ -1,11 +1,11 @@
 ---
-name: post-finder
-description: Finds what's worth posting from the user's own records (a diary, a work log, whatever they keep) and work (notes, skills, projects) since the last run, shows each topic in two lines, writes only the ones the user says yes to, and lines them up for each platform's built-in scheduler. Only use when the user types /post-finder.
+name: auto-select-auto-post
+description: Finds what's worth posting from the user's own records (a diary, a work log, whatever they keep) and work (notes, skills, projects) since the last run, shows each topic in two lines, writes only the ones the user says yes to, and lines them up for each platform's built-in scheduler. Only use when the user types /auto-select-auto-post.
 argument-hint: "[optional: a folder or topic to look at, or todo <what to post>, <where>]"
 disable-model-invocation: true
 ---
 
-# post-finder
+# auto-select-auto-post
 
 The user makes and learns a lot, but doesn't want to spend hours working out what to post. Your job is to go through what they did since last time, find the few things worth sharing, and only write the ones they pick.
 
@@ -13,7 +13,7 @@ Two things matter more than anything else here:
 - **They pick before you write.** Never write drafts for topics they haven't said yes to. When this skill wrote first and asked later, 12 out of 14 drafts were thrown away.
 - **Everything comes from things they really did.** Opinions, reasons and experiences can only be theirs. Don't make any up.
 
-If the user typed `/post-finder todo ...`, they only want to save something for later. Do "Must-post list" below and stop there.
+If the user typed `/auto-select-auto-post todo ...`, they only want to save something for later. Do "Must-post list" below and stop there.
 
 ## The queue file
 
@@ -25,12 +25,12 @@ Everything this skill needs to remember is in one file, `post-queue.md`. Look fo
 Last searched: never
 
 ## Settings
-- My own records: <anything where I write down what I did, and which part to read. For example: diary, the "wins today" line. Or: none>
-- Folders to search: <notes, skills, projects>
-- Topics I post about: <for example: AI>
-- Platforms and languages: <for example: X in English and Chinese>
-- Never touch: <for example: my job, family, health, money, addresses>
-- Posting time and gap: <for example: 9 pm, one every 2 days>
+- My own records: <where you write down what you did, and which part to read, or none>
+- Folders to search: <folders with your work>
+- Topics I post about: <your topics>
+- Platforms and languages: <where you post, in which language>
+- Never touch: <what must stay private>
+- Posting time and gap: <what time, how many days apart>
 
 ## Must post
 
