@@ -1,6 +1,6 @@
 ---
 name: post-finder
-description: Finds what's worth posting from the user's own work (notes, skills, projects) since the last run, shows each topic in two lines, writes only the ones the user says yes to, and lines them up for each platform's built-in scheduler. Only use when the user types /post-finder.
+description: Finds what's worth posting from the user's own records (a diary, a work log, whatever they keep) and work (notes, skills, projects) since the last run, shows each topic in two lines, writes only the ones the user says yes to, and lines them up for each platform's built-in scheduler. Only use when the user types /post-finder.
 argument-hint: "[optional: a folder or topic to look at, or todo <what to post>, <where>]"
 disable-model-invocation: true
 ---
@@ -25,6 +25,7 @@ Everything this skill needs to remember is in one file, `post-queue.md`. Look fo
 Last searched: never
 
 ## Settings
+- My own records: <anything where I write down what I did, and which part to read. For example: diary, the "wins today" line. Or: none>
 - Folders to search: <notes, skills, projects>
 - Topics I post about: <for example: AI>
 - Platforms and languages: <for example: X in English and Chinese>
@@ -64,7 +65,23 @@ Then list what's under "Must post", one line each. All of it gets written this t
 
 ## 2. Search
 
-Start from "Last searched". For each folder in Settings, list what's new. If the folder is a git repo:
+Start from "Last searched". Read the user's own records first, then the folders.
+
+### Their own records
+
+This is whatever they already keep about themselves: a diary, a work log, weekly reviews, a done list, voice memo transcripts. It can be a local file or an app you're connected to. Nobody has to start one for this. If the setting says "none", skip this part. If the queue file is older and has no such setting, ask once and save the answer, even if it's "none".
+
+- Read from the "Last searched" day up to today, both included, since that day's entry may not have been finished last time. If it's "never", read the last 30 days.
+- If Settings names a part to read, read only that part.
+- Take everything they say they made, learned or improved that fits "Topics I post about". It all goes to step 3. Skip the checks below: they already thought it was worth writing down. Only drop what's been posted, what's under "Topics I said no to", and what's on the "Never touch" list.
+- An entry is often just a few words. Look for the matching file in the folders, so you know what it's about. If there isn't one, still list it and say you found no file for it.
+- The same thing on several days is one topic. If the folders turn it up again, list it once.
+- Everything else in there is private. Don't mention it, comment on it, or copy it into the queue file or a draft.
+- Can't open it? Say so, and ask them to paste the part since last time.
+
+### The folders
+
+This catches what they didn't write down. For each folder in Settings, list what's new. If the folder is a git repo:
 
 ```bash
 cd "<folder>"; SINCE=2026-01-31
@@ -85,7 +102,7 @@ If "Last searched" is "never", read through all of the folders once.
 
 Drop anything on the "Never touch" list by file name before you open it. Then read what's new. Renames, moved files and formatting changes don't count as new.
 
-A topic has to pass all of these:
+A topic from the folders has to pass all of these:
 - It's one of the topics the user posts about.
 - They made it, tried it, or got burned by it themselves. It isn't something copied from elsewhere.
 - Someone else can use it, or will understand something new.
@@ -110,7 +127,7 @@ Once they've picked, write it down right away:
 
 Start with "Must post", then the ones they just picked.
 
-Before writing, look for the user's own words on why they made it: in the files, commit messages and notes. If you can't find any, ask. One question per post at most.
+Before writing, look for the user's own words on why they made it: in the files, commit messages and notes, and in what their own records say about this one thing. If you can't find any, ask. One question per post at most.
 
 How to write it:
 - **First line**: what the reader gets, or the problem they'll recognize. No warm-up.
